@@ -1,4 +1,3 @@
-import React from 'react';
 import './TechnologyIcon.css';
 
 const TechnologyIcon = ({ IconComponent, name }) => {

@@ -1,0 +1,11 @@
+.plexus {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  /* The tallest the viewport gets, so the canvas doesn't resize each time a
+     phone's address bar slides away. */
+  height: 100lvh;
+  pointer-events: none;
+}

@@ -2,119 +2,232 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 60px;
-  display: flex;
-  backdrop-filter: blur(4px);
-  align-items: center;
-  justify-content: space-between;
-  background-color: rgba(0, 0, 0, 0.7);
   z-index: 20;
-  padding: 5px;
+  width: 100%;
+  height: var(--nav-height);
+  background-color: rgba(var(--nav-rgb), var(--nav-alpha));
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   transition: background-color 0.3s ease;
 }
 
-.navbar:hover {
-  background-color: #000;
+/* The bar turns solid while it is in use: under a mouse, holding keyboard
+   focus, or with the phone menu open. A link that was merely clicked keeps
+   focus without counting, so the bar doesn't stay solid afterwards. */
+@media (hover: hover) {
+  .navbar:hover {
+    background-color: rgb(var(--nav-rgb));
+  }
+}
+
+.navbar.open {
+  background-color: rgb(var(--nav-rgb));
+}
+
+/* Kept apart from the rule above so a browser without :has() still gets it. */
+.navbar:has(:focus-visible) {
+  background-color: rgb(var(--nav-rgb));
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 1rem;
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  color: rgba(var(--nav-ink-rgb), 0.82);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* Underline that draws in on hover and stays under the section on screen. */
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.2rem;
+  left: 0.9rem;
+  height: 2px;
+  background-color: rgb(var(--nav-ink-rgb));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+  color: rgb(var(--nav-ink-rgb));
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+  transform: scaleX(1);
+}
+
+.navbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(var(--nav-ink-rgb), 0.22);
+}
+
+.navbar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: rgba(var(--nav-ink-rgb), 0.82);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.navbar-icon:hover {
+  background-color: rgba(var(--nav-ink-rgb), 0.14);
+  color: rgb(var(--nav-ink-rgb));
+}
+
+.navbar :focus-visible {
+  outline-color: rgb(var(--nav-ink-rgb));
 }
 
 .navbar-toggle {
   display: none;
   flex-direction: column;
-  justify-content: space-around;
-  width: 2rem;
-  height: 2rem;
-  background: transparent;
-  border: none;
-  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
-  z-index: 20;
-}
-
-.navbar-toggle:focus {
-  outline: none;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
 }
 
 .navbar-toggle .bar {
-  width: 2rem;
-  height: 0.25rem;
-  background-color: #fff;
-  border-radius: 10px;
-  transition: all 0.3s linear;
-  position: relative;
-  transform-origin: 1px;
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: rgb(var(--nav-ink-rgb));
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.2s ease;
 }
 
-.navbar ul {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  list-style: none;
+/* The three bars fold into a cross while the menu is open. */
+.navbar.open .navbar-toggle .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
 }
 
-.navbar li {
-  padding: 0 1rem;
+.navbar.open .navbar-toggle .bar:nth-child(2) {
+  opacity: 0;
 }
 
-.navbar a {
-  color: #fff;
-  text-decoration: none;
-  letter-spacing: 2px;
-  font-size: clamp(0.8rem, 3vw, 1rem);
-}
-
-.navbar a:hover,
-.navbar a:focus {
-  color: #f8f1f1;
-  outline: none;
-}
-
-.navbar-icons {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.navbar-icon {
-  margin: 0 0.5rem;
+.navbar.open .navbar-toggle .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 @media (max-width: 768px) {
-  .navbar-toggle {
-    display: flex;
+  .navbar-inner {
+    justify-content: flex-start;
+    padding: 0 0.5rem;
   }
 
-  .navbar ul {
+  .navbar-toggle {
+    display: inline-flex;
+  }
+
+  /* Full-screen panel below the bar. It is positioned against the bar rather
+     than the viewport because backdrop-filter makes the bar the containing
+     block for anything fixed inside it. */
+  .navbar-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    gap: 1.75rem;
     width: 100%;
-    height: 100vh;
-    position: fixed;
-    top: 60px;
-    left: 0;
-    background-color: #000;
-    transition: transform 0.3s ease-in-out;
+    height: calc(100dvh - var(--nav-height));
+    padding-bottom: var(--nav-height);
+    background-color: rgb(var(--nav-rgb));
+    visibility: hidden;
     transform: translateX(100%);
+    transition:
+      transform 0.35s var(--ease-out),
+      visibility 0s linear 0.35s;
   }
 
-  .navbar ul.open {
+  /* visibility keeps the off-screen links out of the tab order when closed. */
+  .navbar-menu.open {
+    visibility: visible;
     transform: translateX(0);
+    transition-delay: 0s;
   }
 
-  .navbar li {
-    padding: 2rem;
+  .navbar-link {
+    padding: 0.5rem 1.25rem;
+    font-size: 1.75rem;
   }
 
-  .navbar a {
-    font-size: clamp(1.5rem, 4vw, 2rem);
+  .navbar-link::after {
+    right: 1.25rem;
+    left: 1.25rem;
   }
 
   .navbar-icons {
-    flex-direction: row;
-    justify-content: center;
+    gap: 1rem;
+    margin: 0.5rem 0 0;
+    padding: 1.75rem 0 0;
+    border-top: 1px solid rgba(var(--nav-ink-rgb), 0.22);
+    border-left: none;
+  }
+
+  .navbar-icon {
+    width: 3rem;
+    height: 3rem;
+    background-color: rgba(var(--nav-ink-rgb), 0.12);
+  }
+
+  .navbar-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  html.no-scroll {
+    overflow: hidden;
   }
 }
 
-.no-scroll {
-  overflow: hidden;
+@media (prefers-reduced-motion: reduce) {
+  .navbar-menu,
+  .navbar-link::after,
+  .navbar-toggle .bar {
+    transition: none;
+  }
 }

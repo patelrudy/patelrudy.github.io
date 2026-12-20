@@ -1,104 +1,227 @@
-html, body {
-  height: 100vh;
-  overflow: hidden;
-}
-
 .home {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
   position: relative;
-  max-width: 100%;
-  height: 100%;
-  font-family: 'Raleway', sans-serif; 
-}
-
-.home-icons {
   display: flex;
   flex-direction: column;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 2em;
-  width: max-content;
-  z-index: 10;
-}
-
-.home-icons a {
-  display: flex;
   align-items: center;
-  padding: 10px;
-  transition: padding 0.3s ease;
-  color: #000;
-  text-decoration: none;
-  width: max-content;
-  overflow: hidden;
-}
-
-.home-icons a span {
-  margin-left: 10px;
-  visibility: hidden;
-  opacity: 0;
-  transform: translateX(-100%);
-  transition: 
-    visibility 0s 0.3s, 
-    opacity 0.3s ease, 
-    transform 0.3s ease;
-  white-space: nowrap;
-}
-
-.home-icons a:hover span {
-  visibility: visible;
-  opacity: 1;
-  transform: translateX(0);
-  transition-delay: 0s, 0s, 0s;
-  background-color: rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(2px);
-}
-
-
-@media (max-width: 768px) {
-  .home-icons {
-    display: none;
-  }
-}
-
-.plexus-background {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+  justify-content: center;
+  /* One full screen. svh is the height with a phone's address bar showing, so
+     the section doesn't change size as the bar slides away during a scroll. */
+  min-height: 100svh;
+  /* Clear the fixed nav bar above and the scroll arrow below. */
+  padding: calc(var(--nav-height) + 1.5rem) 1.5rem max(9vh, 4.5rem);
 }
 
 .home-content {
-  z-index: 10;
-  color: #000;  
-  text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  height: calc(100% - 60px);
+  text-align: center;
+  /* When a line has to wrap on a narrow screen, split it evenly. */
+  text-wrap: balance;
 }
 
-.home-content h1 {
-  font-size: clamp(3em, 5vw, 7em);
+.home-name {
+  font-size: clamp(2.5rem, 1.35rem + 5.4vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.home-school {
+  margin-top: 0.5rem;
+  font-size: clamp(1.3rem, 0.95rem + 1.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.home-degree {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: clamp(1.15rem, 0.9rem + 1.1vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.home-threads {
+  margin-top: 0.5rem;
+  color: var(--ink-muted);
+  font-size: clamp(1rem, 0.88rem + 0.6vw, 1.25rem);
+  font-weight: 500;
+}
+
+/* "Intelligence" and "Devices" stand out from the rest of the line. */
+.home-threads span {
+  color: var(--ink);
   font-weight: 700;
 }
 
-.home-content h2 {
-  font-size: clamp(2em, 3.5vw, 3.3em);
-  font-weight: 600;
+.home-name.rise {
+  --rise-delay: 60ms;
 }
 
-.home-content h3 {
-  font-size: clamp(1.75em, 3vw, 3em);
-  font-weight: 600;
+.home-school.rise {
+  --rise-delay: 160ms;
 }
 
-.home-content h4 {
-  font-size: clamp(1.25em, 2.5vw, 2em);
-  font-weight: 600; 
+.home-degree.rise {
+  --rise-delay: 240ms;
+}
+
+.home-threads.rise {
+  --rise-delay: 320ms;
+}
+
+.home-icons.rise {
+  --rise-delay: 440ms;
+}
+
+.home-scroll.rise {
+  --rise-delay: 700ms;
+}
+
+/* GitHub / email links: icons down the left edge of wide screens. Each one
+   shows its label on hover or keyboard focus. */
+.home-icons {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-top: -3.4rem;
+}
+
+.home-icons a {
+  display: inline-flex;
+  align-items: center;
+  height: 3.1rem;
+  padding: 0 0.6rem;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 1.9rem;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+.home-icons a svg {
+  flex: none;
+}
+
+.home-icons a span {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    max-width 0.35s var(--ease-out),
+    margin-left 0.35s var(--ease-out),
+    opacity 0.25s ease;
+}
+
+.home-icons a:hover,
+.home-icons a:focus-visible {
+  background-color: var(--chip);
+}
+
+.home-icons a:hover span,
+.home-icons a:focus-visible span {
+  max-width: 6rem;
+  margin-left: 0.65rem;
+  opacity: 1;
+}
+
+.home-icons a:focus-visible {
+  border-radius: 10px;
+}
+
+/* Arrow at the foot of the screen: there is more below. */
+.home-scroll {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -1.375rem;
+  border-radius: 50%;
+  color: var(--ink-muted);
+  font-size: 1.15rem;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.home-scroll svg {
+  animation: nudge 2.4s ease-in-out 1.6s infinite;
+}
+
+.home-scroll:hover,
+.home-scroll:focus-visible {
+  background-color: var(--chip);
+  color: var(--ink);
+}
+
+.home-scroll:focus-visible {
+  border-radius: 50%;
+}
+
+@keyframes nudge {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(5px);
+  }
+}
+
+/* On narrow screens there's no room for a side rail, so the same links sit
+   under the hero as labelled buttons. */
+@media (max-width: 768px) {
+  .home-icons {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .home-icons a {
+    height: 2.9rem;
+    padding: 0 1.1rem;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    font-size: 1.3rem;
+  }
+
+  .home-icons a span {
+    max-width: none;
+    margin-left: 0.6rem;
+    opacity: 1;
+    font-size: 0.95rem;
+  }
+
+  .home-icons a:focus-visible {
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-icons a,
+  .home-icons a span,
+  .home-scroll {
+    transition: none;
+  }
+
+  .home-scroll svg {
+    animation: none;
+  }
 }

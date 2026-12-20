@@ -1,5 +1,3 @@
-import React from 'react';
-import PlexusBackground from './PlexusBackground';
 import TechnologyIcon from './TechnologyIcon';
 import { DiJava, DiPython, DiJavascript1, DiMongodb, DiReact, DiCss3, DiHtml5, DiDocker, DiGit } from 'react-icons/di';
 import { SiApachehadoop, SiTailwindcss, SiAssemblyscript, SiCucumber, SiC, SiSpring, SiJenkins, SiJira, SiFlask, SiDjango, SiGrafana, SiApachekafka, SiLatex, SiKubernetes } from 'react-icons/si';
@@ -38,9 +36,6 @@ const ResumePage = () => {
 
   return (
     <div className="resume">
-        <div className="plexus-background">
-            <PlexusBackground />
-        </div>
         <div className='resume-container'>
             <div className="resume-content">
                 <h1>Resume</h1>

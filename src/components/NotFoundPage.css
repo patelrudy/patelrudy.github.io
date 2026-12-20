@@ -1,0 +1,59 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(var(--nav-height) + 1.5rem) 1.5rem 9vh;
+  text-align: center;
+}
+
+.not-found-code {
+  font-size: clamp(4rem, 2.5rem + 8vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.not-found h1 {
+  --rise-delay: 80ms;
+  margin-top: 0.75rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+}
+
+.not-found-text {
+  --rise-delay: 160ms;
+  margin-top: 0.5rem;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.not-found-link {
+  --rise-delay: 240ms;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.75rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.not-found-link:hover {
+  transform: translateY(-2px);
+}
+
+.not-found-link:focus-visible {
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-link {
+    transition: none;
+  }
+}
